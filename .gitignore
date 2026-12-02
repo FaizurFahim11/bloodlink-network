@@ -1,0 +1,10 @@
+target/
+out/
+build/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+nbproject/private/
