@@ -12,6 +12,8 @@ final class RoleFactory {
     static Role create(RoleType type) {
         return switch (type) {
             case SYSTEM_ADMIN -> new SystemAdminRole();
+            case HOSPITAL_ADMIN -> new HospitalAdminRole();
+            case DOCTOR -> new DoctorRole();
             default -> new Role() {
                 // Roles whose screens are not built yet still get the shared profile screen.
                 @Override
