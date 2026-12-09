@@ -1,0 +1,47 @@
+digraph G {
+  graph [rankdir=BT, splines=spline, nodesep=0.5, ranksep=0.9, fontname="Helvetica", bgcolor="white", pad=0.3, label="BloodLink Network — Class Diagram (domain, work queue and roles)", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+  Entity [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F3F4F6"><tr><td bgcolor="#374151"><font color="white"><i>«abstract»</i><br/><b>Entity</b></font></td></tr><tr><td align="left">- id : int</td></tr><tr><td align="left" balign="left">+ isNew() : boolean<br/>+ equals / hashCode</td></tr></table>>];
+  Network [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EEF2FF"><tr><td bgcolor="#1565C0"><font color="white"><b>Network</b></font></td></tr><tr><td align="left" balign="left">- name : String<br/>- city : String</td></tr></table>>];
+  Enterprise [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EEF2FF"><tr><td bgcolor="#1565C0"><font color="white"><i>«abstract»</i><br/><b>Enterprise</b></font></td></tr><tr><td align="left" balign="left">- networkId : int<br/>- name, address, phone</td></tr><tr><td align="left" balign="left">+ getType() : EnterpriseType<br/>+ getMission() : String<br/>+ create(type) : Enterprise «factory»</td></tr></table>>];
+  Hospital [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EEF2FF"><tr><td bgcolor="#1565C0"><font color="white"><b>HospitalEnterprise</b></font></td></tr></table>>];
+  BloodBank [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EEF2FF"><tr><td bgcolor="#1565C0"><font color="white"><b>BloodBankEnterprise</b></font></td></tr></table>>];
+  Organization [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#EEF2FF"><tr><td bgcolor="#1565C0"><font color="white"><b>Organization</b></font></td></tr><tr><td align="left" balign="left">- enterpriseId : int<br/>- name : String<br/>- type : OrganizationType</td></tr></table>>];
+  Person [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#ECFDF5"><tr><td bgcolor="#2E7D32"><font color="white"><i>«abstract»</i><br/><b>Person</b></font></td></tr><tr><td align="left" balign="left">- firstName, lastName</td></tr><tr><td align="left">+ getFullName()</td></tr></table>>];
+  Employee [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#ECFDF5"><tr><td bgcolor="#2E7D32"><font color="white"><b>Employee</b></font></td></tr><tr><td align="left" balign="left">- email, phone</td></tr></table>>];
+  Patient [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#ECFDF5"><tr><td bgcolor="#2E7D32"><font color="white"><b>Patient</b></font></td></tr><tr><td align="left" balign="left">- mrn, dateOfBirth, gender<br/>- bloodType : BloodType<br/>- ward, diagnosis</td></tr></table>>];
+  Donor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#ECFDF5"><tr><td bgcolor="#2E7D32"><font color="white"><b>Donor</b></font></td></tr><tr><td align="left" balign="left">- bloodType, lastDonationDate</td></tr><tr><td align="left" balign="left">+ isEligibleToday()<br/>+ getNextEligibleDate()</td></tr></table>>];
+  UserAccount [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FFF7ED"><tr><td bgcolor="#E67E00"><font color="white"><b>UserAccount</b></font></td></tr><tr><td align="left" balign="left">- username : String<br/>- passwordHash, salt<br/>- role : RoleType<br/>- organizationId : Integer<br/>- active : boolean</td></tr></table>>];
+  BloodUnit [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#FEF2F2"><tr><td bgcolor="#C62828"><font color="white"><b>BloodUnit</b></font></td></tr><tr><td align="left" balign="left">- unitCode, bloodType<br/>- component : Component<br/>- collectedOn, expiresOn<br/>- status : UnitStatus<br/>- reservedForRequestId</td></tr><tr><td align="left" balign="left">+ isUsableFor(recipient, comp)<br/>+ isExpired()</td></tr></table>>];
+  WorkRequest [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F5F3FF"><tr><td bgcolor="#6A1B9A"><font color="white"><i>«abstract»</i><br/><b>WorkRequest</b></font></td></tr><tr><td align="left" balign="left">- status : RequestStatus<br/>- senderId, receiverId<br/>- fromOrgId, toOrgId<br/>- parentId, patientId<br/>- bloodType, component, units<br/>- urgency, message, result</td></tr><tr><td align="left" balign="left">+ getType() : RequestType<br/>+ allowedStatuses() : Set<br/>+ transitionTo(status)</td></tr></table>>];
+  PBR [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F5F3FF"><tr><td bgcolor="#6A1B9A"><font color="white"><b>PatientBloodRequest</b></font></td></tr><tr><td>Doctor → Hospital Admin</td></tr></table>>];
+  BSR [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F5F3FF"><tr><td bgcolor="#6A1B9A"><font color="white"><b>BloodSupplyRequest</b></font></td></tr><tr><td>Hospital → Blood Bank</td></tr></table>>];
+  CTR [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F5F3FF"><tr><td bgcolor="#6A1B9A"><font color="white"><b>CrossmatchTestRequest</b></font></td></tr><tr><td>BB Admin → Lab</td></tr></table>>];
+  BDR [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F5F3FF"><tr><td bgcolor="#6A1B9A"><font color="white"><b>BloodDeliveryRequest</b></font></td></tr><tr><td>Blood Bank → Hospital</td></tr></table>>];
+  Role [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F3F4F6"><tr><td bgcolor="#374151"><font color="white"><i>«abstract»</i><br/><b>Role</b></font></td></tr><tr><td align="left" balign="left">+ getType() : RoleType<br/># workAreas(Session) : List&lt;NavItem&gt;<br/>+ createMenu(Session)</td></tr></table>>];
+  Roles [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3" bgcolor="#F3F4F6"><tr><td bgcolor="#374151"><font color="white"><b>SystemAdminRole · HospitalAdminRole · DoctorRole<br/>BloodBankAdminRole · LabTechnicianRole</b></font></td></tr></table>>];
+
+  {Network Organization UserAccount} -> Entity [arrowhead=empty, color="#999999", style=dotted];
+  Entity_note [shape=note, fontsize=9, label="Every domain class extends Entity\n(Person, Enterprise, BloodUnit, WorkRequest too)"];
+  Entity_note -> Entity [style=dotted, arrowhead=none];
+  {Hospital BloodBank} -> Enterprise [arrowhead=empty];
+  {Employee Patient Donor} -> Person [arrowhead=empty];
+  {PBR BSR CTR BDR} -> WorkRequest [arrowhead=empty];
+  Roles -> Role [arrowhead=empty];
+
+  Enterprise -> Network [arrowhead=diamond, xlabel="1..*"];
+  Organization -> Enterprise [arrowhead=diamond, xlabel="1..*"];
+  UserAccount -> Organization [arrowhead=vee, style=dashed, xlabel="works in"];
+  UserAccount -> Employee [arrowhead=vee, xlabel="1", constraint=false];
+  UserAccount -> Role [arrowhead=vee, style=dashed, xlabel="plays", constraint=false];
+  WorkRequest -> Organization [arrowhead=vee, xlabel="from / to", constraint=false];
+  WorkRequest -> WorkRequest [arrowhead=vee, xlabel="parent 0..1"];
+  Patient -> Hospital [arrowhead=diamond, xlabel="*", constraint=false];
+  Donor -> BloodBank [arrowhead=diamond, xlabel="*", constraint=false];
+  BloodUnit -> BloodBank [arrowhead=diamond, xlabel="inventory *", constraint=false];
+  BloodUnit -> Donor [arrowhead=vee, style=dashed, xlabel="collected from", constraint=false];
+  BloodUnit -> BSR [arrowhead=vee, style=dashed, xlabel="reserved for 0..1", constraint=false];
+  WorkRequest -> Patient [arrowhead=vee, style=dashed, xlabel="for", constraint=false];
+}
