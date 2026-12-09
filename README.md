@@ -136,32 +136,47 @@ The schema is in [`src/main/resources/schema.sql`](src/main/resources/schema.sql
 
 ## 5. Setup and run
 
-### Prerequisites
-* Java 17+ (JDK)
-* Maven 3.8+
-* Docker Desktop
+### What you need
+* **Java 17 or newer (JDK)**, for example [Eclipse Temurin](https://adoptium.net/)
+* **Docker Desktop**: [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
 
-### Steps
+You do **not** need to install Maven or MySQL. The Maven Wrapper (`mvnw`) downloads Maven, and Docker runs MySQL for you.
+
+### Option A: one click (recommended)
+1. Download the repo (**Code → Download ZIP**, then unzip) or `git clone` it.
+2. Start it:
+   * **Windows:** double-click **`run.bat`**
+   * **macOS / Linux:** open a terminal in the folder and run `sh run.sh`
+3. The script starts Docker, starts MySQL, waits until the database is ready, then builds and opens the app. The first run downloads MySQL and Maven, which takes a few minutes. Later runs take seconds.
+4. Log in with **`sysadmin` / `admin123`** (other accounts are listed above).
+
+### Option B: run from NetBeans / IntelliJ
+1. Start only the database: **Windows** double-click **`start-database.bat`**, **macOS / Linux** run `sh run.sh --db-only`.
+2. Open the folder as a **Maven project** (NetBeans: *File → Open Project*; IntelliJ: *Open* and pick `pom.xml`).
+3. Run `com.bloodlink.Main` (NetBeans: green ▶ Run button).
+
+### Option C: command line
 ```bash
-# 1. start MySQL 8 in Docker (database, user and password are created for you)
-docker compose up -d
-
-# 2. build and run the Swing application
-mvn clean package
-java -jar target/bloodlink-network-1.0.0.jar
-#   (or: mvn exec:java)
+docker compose up -d                 # MySQL 8 on port 3306
+./mvnw -q compile exec:java          # Windows: mvnw.cmd -q compile exec:java
+./mvnw package                       # builds target/bloodlink-network-1.0.0.jar (runnable, includes the MySQL driver)
 ```
-On first start the app creates the tables and seeds the demo data. Log in with any account from the table above.
+On macOS/Linux, `sh mvnw ...` works if `./mvnw` says "permission denied".
 
-Connection settings are in `src/main/resources/db.properties`:
-`jdbc:mysql://localhost:3306/bloodlink`, user `bloodlink`, password `bloodlink`.
-You can override them with the `BLOODLINK_DB_URL`, `BLOODLINK_DB_USER` and `BLOODLINK_DB_PASSWORD` environment variables. If MySQL isn't running, the app shows a **Retry / Exit** dialog instead of crashing.
+### Notes
+* On first start the app creates the tables and loads the demo data automatically.
+* Connection settings are in `src/main/resources/db.properties`: `jdbc:mysql://localhost:3306/bloodlink`, user `bloodlink`, password `bloodlink`. You can override them with the `BLOODLINK_DB_URL`, `BLOODLINK_DB_USER` and `BLOODLINK_DB_PASSWORD` environment variables.
+* If MySQL isn't running, the app shows a **Retry / Exit** message instead of crashing. Start the database, then press Retry.
+* **MySQL Workbench:** host `127.0.0.1`, port `3306`, user `bloodlink`, password `bloodlink`, schema `bloodlink`.
+* **Reset all data:** `docker compose down -v` then `docker compose up -d`.
 
-To connect **MySQL Workbench**: host `127.0.0.1`, port `3306`, user `bloodlink`, password `bloodlink`, schema `bloodlink`.
-
-To reset all data: `docker compose down -v && docker compose up -d`.
-
----
+### Troubleshooting
+| Problem | Fix |
+|---|---|
+| "port 3306 is already allocated" | Another MySQL server is running on your computer. Stop it (Windows: *Services → MySQL80 → Stop*) and start again. |
+| Docker asks to update WSL (Windows) | Run `wsl --update` in a terminal, restart Docker Desktop, and try again. |
+| "Java was not found" | Install JDK 17+ and reopen the terminal or run the script again. |
+| Windows says "Windows protected your PC" | Click **More info → Run anyway** (shown for any downloaded script). |
 
 ## 6. Demo script (10–15 min)
 
@@ -197,6 +212,10 @@ All screens are in [`docs/screenshots`](docs/screenshots):
 
 ## 8. Project structure
 ```
+run.bat / run.sh              one-click start (database + app)
+start-database.bat            database only (for running from an IDE)
+mvnw / mvnw.cmd               Maven Wrapper (no Maven install needed)
+docker-compose.yml            MySQL 8 container
 src/main/java/com/bloodlink
 ├── Main.java                 entry point (DB bootstrap + login)
 ├── db/                       Database, SchemaInitializer, DataSeeder
@@ -212,4 +231,4 @@ src/main/java/com/bloodlink
 ```
 
 ## 9. Git workflow
-Development used feature branches merged into `main` with `--no-ff` (`feature/database`, `feature/domain-model`, `feature/dao`, `feature/services`, `feature/ui-foundation`, `feature/system-admin`, `feature/hospital`, `feature/blood-bank`, `feature/lab-testing`, `docs/design`). Each feature was built in several focused commits.
+The history is built from small, focused commits that follow the layers of the application: project setup, database and schema, domain model, data access, services, user-interface foundation, then the screens for each role. The project builds and runs at every stage of the history.
