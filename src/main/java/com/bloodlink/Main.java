@@ -38,7 +38,10 @@ public final class Main {
             } catch (RuntimeException e) {
                 int choice = JOptionPane.showOptionDialog(null,
                         "BloodLink could not reach its MySQL database.\n\n" + e.getMessage()
-                                + "\n\nStart the database with:  docker compose up -d\nthen press Retry.",
+                                + "\n\nStart the database, then press Retry:"
+                                + "\n  Windows:  double-click start-database.bat in the project folder"
+                                + "\n  macOS / Linux:  sh run.sh --db-only"
+                                + "\n  (or: docker compose up -d)",
                         "Database unavailable", JOptionPane.YES_NO_OPTION, JOptionPane.ERROR_MESSAGE, null,
                         new Object[] {"Retry", "Exit"}, "Retry");
                 if (choice != 0) {
