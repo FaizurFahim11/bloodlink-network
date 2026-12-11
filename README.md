@@ -178,21 +178,7 @@ On macOS/Linux, `sh mvnw ...` works if `./mvnw` says "permission denied".
 | "Java was not found" | Install JDK 17+ and reopen the terminal or run the script again. |
 | Windows says "Windows protected your PC" | Click **More info → Run anyway** (shown for any downloaded script). |
 
-## 6. Demo script (10–15 min)
-
-1. **sysadmin:** dashboard, then Networks / Enterprises / User Accounts CRUD (create a doctor account).
-2. **drsmith:** Patients CRUD, then submit a request: *James Wilson, 2 × Packed Red Cells, Emergency* (**WR1**).
-3. **hadmin:** Request Approvals → *Approve & Order*, choosing the blood bank (**WR2**, cross-enterprise).
-4. **bbadmin:** Hospital Orders → *Accept & Send to Lab* (**WR3**). Show the dashboard and the Inventory CRUD.
-5. **labtech:** Crossmatch Queue → *Start Testing* → *Select Units & Complete*. Only compatible units are offered. Unit Screening → pass a quarantined unit.
-6. **bbadmin:** *Dispatch to Hospital* (**WR4**, cross-enterprise).
-7. **hadmin:** Orders & Deliveries → *Confirm Delivery Received*.
-8. **drsmith:** the request is now **Fulfilled**.
-9. **MySQL Workbench:** show `work_request` and `blood_unit` rows changing.
-
----
-
-## 7. Screenshots
+## 6. Screenshots
 
 All screens are in [`docs/screenshots`](docs/screenshots):
 
@@ -210,7 +196,7 @@ All screens are in [`docs/screenshots`](docs/screenshots):
 
 ---
 
-## 8. Project structure
+## 7. Project structure
 ```
 run.bat / run.sh              one-click start (database + app)
 start-database.bat            database only (for running from an IDE)
@@ -230,5 +216,5 @@ src/main/java/com/bloodlink
 └── util/                     PasswordUtil, Validation
 ```
 
-## 9. Git workflow
+## 8. Git workflow
 The history is built from small, focused commits that follow the layers of the application: project setup, database and schema, domain model, data access, services, user-interface foundation, then the screens for each role. The project builds and runs at every stage of the history.
