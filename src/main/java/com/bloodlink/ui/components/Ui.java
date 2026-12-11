@@ -28,7 +28,8 @@ public final class Ui {
             warn(parent, e.getMessage());
         } catch (DataAccessException e) {
             error(parent, "A database problem occurred.\n\n" + e.getMessage()
-                    + "\n\nCheck that the MySQL container is running (docker compose up -d).");
+                    + "\n\nCheck that the database is running: double-click start-database.bat"
+                    + " (Windows) or run sh run.sh --db-only (macOS / Linux).");
         } catch (IllegalStateException | IllegalArgumentException e) {
             warn(parent, e.getMessage());
         } catch (Exception e) {
